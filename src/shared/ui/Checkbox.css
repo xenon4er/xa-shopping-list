@@ -1,0 +1,31 @@
+.checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 3rem;
+    width: 3rem;
+    flex-shrink: 0;
+    padding: 0;
+    border: 2px solid var(--gray-300);
+    border-radius: 0.75rem;
+    background-color: #fff;
+    color: transparent;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+}
+
+.checkbox--checked {
+    border-color: var(--brand-600);
+    background-color: var(--brand-600);
+    color: #fff;
+}
+
+.checkbox__icon {
+    height: 1.75rem;
+    width: 1.75rem;
+}

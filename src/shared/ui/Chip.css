@@ -1,0 +1,31 @@
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--gray-200);
+    border-radius: 9999px;
+    background-color: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+.chip:active {
+    background-color: var(--brand-50);
+    border-color: var(--brand-300);
+}
+
+.chip__prefix {
+    color: var(--brand-600);
+    font-weight: 700;
+}
+
+.chip__label {
+    white-space: nowrap;
+}

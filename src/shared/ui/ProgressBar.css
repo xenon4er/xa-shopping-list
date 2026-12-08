@@ -1,0 +1,28 @@
+.progress {
+    width: 100%;
+}
+
+.progress__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-600);
+}
+
+.progress__track {
+    height: 0.5rem;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 9999px;
+    background-color: var(--gray-200);
+}
+
+.progress__fill {
+    height: 100%;
+    border-radius: 9999px;
+    background-color: var(--brand-600);
+    transition: width 300ms ease;
+}

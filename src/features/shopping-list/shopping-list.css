@@ -1,0 +1,89 @@
+/* Форма быстрого добавления товара. */
+.add-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.add-form__submit {
+    height: 3rem;
+    width: 3rem;
+    flex-shrink: 0;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+/* Список покупок, сгруппированный по отделам. */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.list__section-title {
+    margin-bottom: 0.25rem;
+    padding: 0 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gray-500);
+}
+
+.list__group > * + * {
+    border-top: 1px solid var(--gray-100);
+}
+
+/* Строка товара. */
+.item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.25rem;
+    border-radius: 0.75rem;
+}
+
+.item--compact {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+.item__text {
+    flex: 1;
+    font-size: 1rem;
+    line-height: 1.375;
+    color: var(--gray-900);
+    user-select: none;
+    -webkit-user-select: none;
+    transition: color 150ms ease;
+}
+
+.item__text--checked {
+    color: var(--gray-400);
+    text-decoration: line-through;
+}
+
+.item__remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5rem;
+    width: 2.5rem;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: var(--gray-400);
+    cursor: pointer;
+}
+
+.item__remove:active {
+    background-color: var(--gray-100);
+}
+
+.item__remove-icon {
+    height: 1.25rem;
+    width: 1.25rem;
+}
