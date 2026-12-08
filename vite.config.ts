@@ -21,8 +21,8 @@ export default defineConfig({
                 background_color: "#ffffff",
                 display: "standalone",
                 orientation: "portrait",
+                start_url: "/xa-shopping-list/",
                 scope: "/",
-                start_url: "/",
                 lang: "ru",
                 icons: [
                     {
@@ -59,4 +59,5 @@ export default defineConfig({
             "@": path.resolve(import.meta.dirname, "./src"),
         },
     },
+    base: "/xa-shopping-list/",
 });
