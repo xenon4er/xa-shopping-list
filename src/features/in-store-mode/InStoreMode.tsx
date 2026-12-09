@@ -17,7 +17,7 @@ interface InStoreModeProps {
  * благодаря Screen Wake Lock API.
  */
 export function InStoreMode({ onExit }: InStoreModeProps) {
-    const { items, toggleItem } = useShoppingList();
+    const { items, toggleItem, setQuantity } = useShoppingList();
     const finishShopping = useFinishShopping();
 
     // Пока открыт режим — блокируем засыпание экрана.
@@ -53,6 +53,7 @@ export function InStoreMode({ onExit }: InStoreModeProps) {
                 <ShoppingList
                     items={items}
                     onToggle={toggleItem}
+                    onQuantityChange={setQuantity}
                     checkedToBottom
                     compact
                     emptyState={

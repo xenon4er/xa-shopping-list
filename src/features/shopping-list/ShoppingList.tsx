@@ -10,6 +10,8 @@ interface ShoppingListProps {
     onToggle: (id: number, isChecked: boolean) => void;
     /** Удаление позиции. */
     onRemove?: (id: number) => void;
+    /** Изменение количества единиц товара. */
+    onQuantityChange?: (id: number, quantity: number) => void;
     /** Уводить купленные позиции вниз отдела (режим «В магазине»). */
     checkedToBottom?: boolean;
     /** Компактный вид строк. */
@@ -25,6 +27,7 @@ export function ShoppingList({
     items,
     onToggle,
     onRemove,
+    onQuantityChange,
     checkedToBottom = false,
     compact = false,
     emptyState,
@@ -47,6 +50,7 @@ export function ShoppingList({
                                 item={item}
                                 onToggle={onToggle}
                                 onRemove={onRemove}
+                                onQuantityChange={onQuantityChange}
                                 compact={compact}
                             />
                         ))}

@@ -8,6 +8,8 @@ interface ShoppingListItemProps {
     onToggle: (id: number, isChecked: boolean) => void;
     /** Удаление позиции (в основном режиме). */
     onRemove?: (id: number) => void;
+    /** Изменение количества единиц товара. */
+    onQuantityChange?: (id: number, quantity: number) => void;
     /** Компактный вид для режима «В магазине». */
     compact?: boolean;
 }
@@ -20,10 +22,20 @@ export function ShoppingListItem({
     item,
     onToggle,
     onRemove,
+    onQuantityChange,
     compact = false,
 }: ShoppingListItemProps) {
+    const itemId = item.id;
+    const quantity = item.quantity ?? 1;
+
     const handleToggle = (checked: boolean) => {
-        if (item.id !== undefined) onToggle(item.id, checked);
+        if (itemId !== undefined) onToggle(itemId, checked);
+    };
+
+    const handleQuantity = (next: number) => {
+        if (itemId !== undefined && onQuantityChange) {
+            onQuantityChange(itemId, next);
+        }
     };
 
     return (
@@ -47,10 +59,34 @@ export function ShoppingListItem({
             >
                 {item.name}
             </span>
+            {onQuantityChange && itemId !== undefined ? (
+                <div className="item__qty">
+                    <button
+                        type="button"
+                        onClick={() => handleQuantity(quantity - 1)}
+                        disabled={quantity <= 1}
+                        aria-label={`Уменьшить количество «${item.name}»`}
+                        className="item__qty-btn"
+                    >
+                        −
+                    </button>
+                    <span className="item__qty-value" aria-live="polite">
+                        {quantity}
+                    </span>
+                    <button
+                        type="button"
+                        onClick={() => handleQuantity(quantity + 1)}
+                        aria-label={`Увеличить количество «${item.name}»`}
+                        className="item__qty-btn"
+                    >
+                        +
+                    </button>
+                </div>
+            ) : null}
             {onRemove ? (
                 <button
                     type="button"
-                    onClick={() => item.id !== undefined && onRemove(item.id)}
+                    onClick={() => itemId !== undefined && onRemove(itemId)}
                     aria-label={`Удалить «${item.name}»`}
                     className="item__remove"
                 >

@@ -33,6 +33,8 @@ export interface ActiveItem {
     isChecked: boolean;
     /** Временная метка добавления. */
     addedAt: number;
+    /** Количество единиц товара. По умолчанию 1. */
+    quantity?: number;
 }
 
 /** Статистика по товару для блока «Часто берёте» (таблица `productStats`). */

@@ -21,6 +21,8 @@ export interface ShoppingListApi {
     addItem: (rawName: string, categoryOverride?: CategoryId) => Promise<void>;
     removeItem: (id: number) => Promise<void>;
     toggleItem: (id: number, isChecked: boolean) => Promise<void>;
+    /** Установить количество единиц товара (минимум 1). */
+    setQuantity: (id: number, quantity: number) => Promise<void>;
     clearAll: () => Promise<void>;
 }
 
@@ -44,9 +46,14 @@ export function useShoppingList(): ShoppingListApi {
             .first();
 
         if (existing) {
-            // Товар уже в списке: если он был куплен — снимаем отметку.
-            if (existing.isChecked && existing.id !== undefined) {
-                await db.activeItems.update(existing.id, { isChecked: false });
+            // Товар уже в списке: увеличиваем количество на 1 и, если позиция
+            // была куплена, снимаем отметку.
+            if (existing.id !== undefined) {
+                const updates: Partial<ActiveItem> = {
+                    quantity: (existing.quantity ?? 1) + 1,
+                };
+                if (existing.isChecked) updates.isChecked = false;
+                await db.activeItems.update(existing.id, updates);
             }
             return;
         }
@@ -63,6 +70,7 @@ export function useShoppingList(): ShoppingListApi {
             category,
             isChecked: false,
             addedAt: Date.now(),
+            quantity: 1,
         });
     };
 
@@ -74,9 +82,14 @@ export function useShoppingList(): ShoppingListApi {
         await db.activeItems.update(id, { isChecked });
     };
 
+    const setQuantity = async (id: number, quantity: number) => {
+        const next = Math.max(1, Math.floor(quantity));
+        await db.activeItems.update(id, { quantity: next });
+    };
+
     const clearAll = async () => {
         await db.activeItems.clear();
     };
 
-    return { items, addItem, removeItem, toggleItem, clearAll };
+    return { items, addItem, removeItem, toggleItem, setQuantity, clearAll };
 }

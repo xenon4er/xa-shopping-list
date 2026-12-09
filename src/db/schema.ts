@@ -31,8 +31,23 @@ export class ShoppingListDB extends Dexie {
             purchaseHistory: "++id, date",
         });
 
-        // Пример будущей миграции (задел под Post-MVP):
-        // this.version(2).stores({ ... }).upgrade(async (tx) => { ... });
+        // Версия 2 — добавляем поле `quantity` (количество единиц товара).
+        // Индексировать его не нужно: фильтрации по количеству нет.
+        this.version(2)
+            .stores({
+                activeItems: "++id, normalizedName, category, addedAt",
+                productStats:
+                    "normalizedName, buyCount, lastBoughtAt, category",
+                purchaseHistory: "++id, date",
+            })
+            .upgrade((tx) =>
+                tx
+                    .table("activeItems")
+                    .toCollection()
+                    .modify((item: { quantity?: number }) => {
+                        if (item.quantity === undefined) item.quantity = 1;
+                    }),
+            );
     }
 }
 

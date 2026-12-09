@@ -21,7 +21,8 @@ type Screen = "list" | "in-store";
  * и компактный режим «В магазине».
  */
 export function App() {
-    const { items, addItem, removeItem, toggleItem } = useShoppingList();
+    const { items, addItem, removeItem, toggleItem, setQuantity } =
+        useShoppingList();
     const [screen, setScreen] = useState<Screen>("list");
 
     const normalizedInList = items.map((item) => item.normalizedName);
@@ -72,6 +73,7 @@ export function App() {
                     items={items}
                     onToggle={toggleItem}
                     onRemove={removeItem}
+                    onQuantityChange={setQuantity}
                     emptyState={
                         <p className="app__empty">
                             Список пуст. Добавьте первый товар или выберите из
